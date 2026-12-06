@@ -52,19 +52,112 @@
   p, li {
     font-size: 0.95em;
   }
-  .promo-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 1em;
+  /* スクリーンショット：本文の幅より広く、横にスワイプして見る */
+  .gallery {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-bottom: 1em;
   }
-  .promo-grid img {
+  .gallery-head {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .gallery-head h2 { margin: 0; }
+  .gallery-nav { display: flex; gap: 8px; }
+  .gallery-nav button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #e2c08d;
+    background: #fff;
+    color: #8b5a2b;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  .gallery-nav button:hover:not(:disabled) { background: #f6ecd9; }
+  .gallery-nav button:disabled { opacity: 0.35; cursor: default; }
+  .gallery-track {
+    --inset: max(20px, calc(50vw - 350px));
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--inset);
+    padding: 14px var(--inset) 18px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gallery-track::-webkit-scrollbar { display: none; }
+  .gallery-track button {
+    flex: 0 0 auto;
+    width: 250px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+    scroll-snap-align: start;
+    border-radius: 18px;
+    transition: transform 0.15s ease;
+  }
+  .gallery-track button:hover { transform: translateY(-3px); }
+  .gallery-track img {
+    display: block;
     width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    aspect-ratio: 1206 / 2622;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(60, 35, 10, 0.22);
+    background: #2a1a10;
   }
-  @media (max-width: 520px) {
-    .promo-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-hint {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px;
+    color: #a08060;
+    font-size: 0.8em;
+  }
+  @media (max-width: 600px) {
+    .gallery-nav { display: none; }
+    .gallery-track button { width: 64vw; }
+  }
+  /* 拡大表示 */
+  .lightbox {
+    border: none;
+    padding: 0;
+    background: transparent;
+    max-width: 100vw;
+    max-height: 100vh;
+    overflow: visible;
+  }
+  .lightbox::backdrop { background: rgba(20, 12, 6, 0.88); }
+  .lightbox img {
+    display: block;
+    max-height: 92vh;
+    max-width: 92vw;
+    border-radius: 22px;
+  }
+  .lightbox .lb-btn {
+    position: fixed;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .lightbox .lb-btn:hover { background: rgba(255, 255, 255, 0.3); }
+  .lightbox .lb-close { top: 16px; right: 16px; }
+  .lightbox .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lightbox .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+  @media (max-width: 600px) {
+    .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 16px; transform: none; }
   }
   .link-box {
     background-color: #f6ecd9;
@@ -96,20 +189,38 @@
   <p class="tagline">先に王手をかけた方が勝ち。オンラインでレート戦。</p>
 </header>
 
+<section class="gallery" aria-label="スクリーンショット">
+  <div class="gallery-head">
+    <h2>スクリーンショット</h2>
+    <div class="gallery-nav">
+      <button type="button" class="prev" aria-label="前へ">‹</button>
+      <button type="button" class="next" aria-label="次へ">›</button>
+    </div>
+  </div>
+  <div class="gallery-track">
+    <button type="button" data-full="asset/promo_01.png"><img src="asset/thumb/promo_01.jpg" alt="先に王手した方が勝ち。気を抜いたら即負け。数分で決まる真剣勝負！" loading="lazy" width="250" height="544"></button>
+    <button type="button" data-full="asset/promo_02.png"><img src="asset/thumb/promo_02.jpg" alt="居合一閃の王手演出。王手をかけた瞬間、盤上を一筋の閃光が走る。" loading="lazy" width="250" height="544"></button>
+    <button type="button" data-full="asset/promo_03.png"><img src="asset/thumb/promo_03.jpg" alt="全国の人とオンライン対局。登録・ログイン不要。アプリを開いてすぐ対局できる。" loading="lazy" width="250" height="544"></button>
+    <button type="button" data-full="asset/promo_04.png"><img src="asset/thumb/promo_04.jpg" alt="AIが形勢を判断し、最善手を示す。対局後に振り返って、もっと強くなれる。" loading="lazy" width="250" height="544"></button>
+    <button type="button" data-full="asset/promo_05.png"><img src="asset/thumb/promo_05.jpg" alt="全国ランキングの上位を目指せ。レート戦を勝ち上がろう！格上に勝てば一気にアップ。" loading="lazy" width="250" height="544"></button>
+    <button type="button" data-full="asset/promo_06.png"><img src="asset/thumb/promo_06.jpg" alt="5段階のAIと対局できる。練習や肩慣らしに。ただし「名人」は別格の強さ。" loading="lazy" width="250" height="544"></button>
+    <button type="button" data-full="asset/promo_07.png"><img src="asset/thumb/promo_07.jpg" alt="オンラインで遠くの友達と対局できる。部屋番号で遠くの友達と。1台の端末でも遊べる。" loading="lazy" width="250" height="544"></button>
+  </div>
+  <p class="gallery-hint">画像をタップすると拡大します</p>
+</section>
+
+<dialog class="lightbox" aria-label="スクリーンショットの拡大">
+  <img alt="">
+  <button type="button" class="lb-btn lb-close" aria-label="閉じる">✕</button>
+  <button type="button" class="lb-btn lb-prev" aria-label="前の画像">‹</button>
+  <button type="button" class="lb-btn lb-next" aria-label="次の画像">›</button>
+</dialog>
+
 <h2>概要</h2>
 <p>先に王手をかけた方が勝ちになる「王手将棋」を、オンラインで対局できるアプリです。1局が数分で終わる、スピード感のある読み合いを楽しめます。オンラインでのランダムな相手との対局(3分切れ負け・レート戦・ランキング)をメインに、友達との対局(部屋を作って対局。3分切れ負け・レートの増減なし)、1台の端末を使った2人での対局、初級から「名人」まで5段階の強さのAIとの対局(先手・後手を選べます)ができます。</p>
 <p>対局が終わったあとは、AI「名人」による形勢判断で、形勢の移り変わりと各局面の最善手を振り返れます(1局の解析につき、動画広告の視聴が必要です)。オンライン対局の戦績に残った棋譜からも開けます。</p>
 <p>オンライン対局で不適切なユーザー名を見つけた場合は、ランキングや対局結果の画面の「…」から通報・ブロックできます。そのほかの不適切な利用者の報告やお問い合わせは、下記の連絡先までお願いいたします。</p>
 
-<div class="promo-grid">
-  <img src="asset/promo_01.png" alt="先に王手した方が勝ち。気を抜いたら即負け。数分で決まる真剣勝負！">
-  <img src="asset/promo_02.png" alt="居合一閃の王手演出。王手をかけた瞬間、盤上を一筋の閃光が走る。">
-  <img src="asset/promo_03.png" alt="全国の人とオンライン対局。登録・ログイン不要。アプリを開いてすぐ対局できる。">
-  <img src="asset/promo_04.png" alt="AIが形勢を判断し、最善手を示す。対局後に振り返って、もっと強くなれる。">
-  <img src="asset/promo_05.png" alt="全国ランキングの上位を目指せ。レート戦を勝ち上がろう！格上に勝てば一気にアップ。">
-  <img src="asset/promo_06.png" alt="5段階のAIと対局できる。練習や肩慣らしに。ただし「名人」は別格の強さ。">
-  <img src="asset/promo_07.png" alt="オンラインで遠くの友達と対局できる。部屋番号で遠くの友達と。1台の端末でも遊べる。">
-</div>
 
 <h2>ルール</h2>
 <ul>
@@ -151,6 +262,44 @@
 <div class="contact-box">
   <p style="margin:0;">e-mail : <a href="mailto:renfujii.apps@gmail.com">renfujii.apps@gmail.com</a></p>
 </div>
+
+<script>
+(() => {
+  const track = document.querySelector('.gallery-track');
+  const items = [...track.querySelectorAll('button')];
+  const prev = document.querySelector('.gallery-nav .prev');
+  const next = document.querySelector('.gallery-nav .next');
+  const step = () => items[0].offsetWidth + 16;
+  prev.addEventListener('click', () => track.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+  const updateNav = () => {
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  };
+  track.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
+
+  const box = document.querySelector('.lightbox');
+  const big = box.querySelector('img');
+  let index = 0;
+  const show = (i) => {
+    index = (i + items.length) % items.length;
+    const thumb = items[index].querySelector('img');
+    big.src = items[index].dataset.full;
+    big.alt = thumb.alt;
+  };
+  items.forEach((item, i) => item.addEventListener('click', () => { show(i); box.showModal(); }));
+  box.querySelector('.lb-close').addEventListener('click', () => box.close());
+  box.querySelector('.lb-prev').addEventListener('click', () => show(index - 1));
+  box.querySelector('.lb-next').addEventListener('click', () => show(index + 1));
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+})();
+</script>
 
 </body>
 </html>
